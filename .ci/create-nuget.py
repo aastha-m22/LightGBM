@@ -24,6 +24,7 @@ if __name__ == "__main__":
     copyfile(source / "lib_lightgbm.dll", windows_folder_path / "lib_lightgbm.dll")
     copyfile(source / "lightgbm.exe", windows_folder_path / "lightgbm.exe")
     version = (nuget_dir.parents[1] / "VERSION.txt").read_text(encoding="utf-8").strip().replace("rc", "-rc")
+    copyfile(nuget_dir.parents[1] / "README.md", nuget_dir / "README.md")
     print(f"Setting version to '{version}'")
     nuget_str = rf"""<?xml version="1.0"?>
     <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
@@ -33,6 +34,7 @@ if __name__ == "__main__":
         <authors>Guolin Ke</authors>
         <owners>Guolin Ke</owners>
         <license type="expression">MIT</license>
+        <readme>README.md</readme>
         <projectUrl>https://github.com/lightgbm-org/LightGBM</projectUrl>
         <requireLicenseAcceptance>false</requireLicenseAcceptance>
         <description>A fast, distributed, high performance gradient boosting framework</description>
@@ -41,6 +43,7 @@ if __name__ == "__main__":
         <dependencies> </dependencies>
     </metadata>
         <files>
+        <file src="README.md" target="README.md"/>
         <file src="build\**" target="build"/>
         <file src="runtimes\**" target="runtimes"/>
         </files>
